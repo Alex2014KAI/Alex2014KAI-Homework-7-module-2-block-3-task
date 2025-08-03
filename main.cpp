@@ -3,12 +3,18 @@
 #include "Data.h"
 #include <chrono>
 
+// #define UNIQUE_LOCK
+// #define LOCK_QUART
+#define SCOPED_LOCK
+
+
 using namespace std;
 int main()
 {
 	DATA::Data data1(5, 10);
 	DATA::Data data2(5, 20);
 
+#ifdef UNIQUE_LOCK
 	std::cout << "Initial Data" << std::endl;
 	std::cout << "Data 1 : " << std::endl;
 	data1.printData();
@@ -27,11 +33,9 @@ int main()
 	data2.printData();
 	std::cout << std::endl;
 	std::cout << std::endl;
-//************************************************************************
+#endif // UNIQUE_LOCK
 
-	data1.resetData();
-	data2.resetData();
-
+#ifdef LOCK_QUART
 	std::cout << "Initial Data" << std::endl;
 	std::cout << "Data 1 : " << std::endl;
 	data1.printData();
@@ -50,11 +54,9 @@ int main()
 	data2.printData();
 	std::cout << std::endl;
 	std::cout << std::endl;
-	//************************************************************************
+#endif // LOCK_QUART
 
-	data1.resetData();
-	data2.resetData();
-
+#ifdef SCOPED_LOCK
 	std::cout << "Initial Data" << std::endl;
 	std::cout << "Data 1 : " << std::endl;
 	data1.printData();
@@ -73,7 +75,7 @@ int main()
 	data2.printData();
 	std::cout << std::endl;
 	std::cout << std::endl;
-	//************************************************************************
+#endif // SCOPED_LOCK
 
 
 }
